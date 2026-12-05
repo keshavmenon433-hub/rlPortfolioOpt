@@ -23,7 +23,7 @@ def EMA_Calc_12_Day(returns):
     total_days = len(returns)
     ema = returns.ewm(span = 12, adjust=False, min_periods = 26).mean()
     return ema
-# Loads yfinance data for 11 years and 9 months of data
+# Computes daily log returns from adjusted close prices. Works with stock data of any length.
 # Parameter: stock ticker
 # returns single column returns df
 def calc_returns(stock_data):

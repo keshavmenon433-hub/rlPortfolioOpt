@@ -3,7 +3,7 @@ import pandas as pd
 import numpy as np
 from .EMA import EMA_Calc_12_Day, EMA_Calc_26_Day
 
-# Loads yfinance data for 11 years and 9 months of data
+# Extracts adjusted close prices. Works with stock data of any length.
 # Parameter: stock ticker
 # Returns single column adjusted close price df
 def return_prices(stock_data):

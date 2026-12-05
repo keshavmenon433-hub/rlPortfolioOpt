@@ -2,7 +2,7 @@ import yfinance as yf
 import pandas as pd
 import numpy as np
 
-# Loads stock data of 11 years and 9 months for the specified ticker. Computes and returns log diffs.
+# Computes daily log returns from adjusted close prices. Works with stock data of any length.
 # Parameters: stock ticker
 # Return: log returns df
 def load_returns_vol(stock_data):

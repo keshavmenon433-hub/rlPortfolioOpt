@@ -34,9 +34,8 @@ def calc_returns(stock_data):
 # Returns 3 column df for 20, 5, and 12 day emas for the indicated ticker
 def EMA_return(ticker):
     returns = calc_returns(ticker)
-    EMA_26 = EMA_Calc_26_Day(returns).dropna()
-    EMA_12 = EMA_Calc_12_Day(returns).dropna()
-    EMA_5 = EMA_Calc_5_Day(returns).dropna()
+    EMA_26 = EMA_Calc_26_Day(returns)
+    EMA_12 = EMA_Calc_12_Day(returns)
+    EMA_5 = EMA_Calc_5_Day(returns)
     ema_total = pd.DataFrame({"EMA_26": EMA_26, "EMA_12": EMA_12, "EMA_5": EMA_5})
-    ema_total = ema_total.loc[returns.expanding().count() >= 33]
     return ema_total

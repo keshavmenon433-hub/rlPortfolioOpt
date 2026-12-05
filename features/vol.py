@@ -5,7 +5,7 @@ import numpy as np
 # Loads stock data of 11 years and 9 months for the specified ticker. Computes and returns log diffs.
 # Parameters: stock ticker
 # Return: log returns df
-def load_returns(stock_data):
+def load_returns_vol(stock_data):
     returns = np.log(stock_data["Adj Close"] / stock_data["Adj Close"].shift(1))
     return returns
 # Calculates rolling std
@@ -13,11 +13,9 @@ def load_returns(stock_data):
 # Return: vol df
 def vol_calc(returns):
     daily_vol = returns.rolling(20).std()
-    daily_vol = daily_vol[returns.expanding().count() >= 33]
     return daily_vol
 # Calculates vol for ticker
 # Parameters: stock ticker
 # Return: Vol df for ticker
 def return_ticker_vol(ticker):
-    ticker_vol = vol_calc(load_returns(ticker))
-    return ticker_vol
+    return vol_calc(load_returns_vol(ticker)).rename("vol")

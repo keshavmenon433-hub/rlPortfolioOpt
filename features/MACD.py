@@ -21,5 +21,4 @@ def MACD_Calc(tick):
     signal_line = MACD_line.ewm(span=9, adjust = False, min_periods=9).mean()
     histogram = MACD_line - signal_line
     MACD_data = pd.DataFrame({"MACD": MACD_line, "histogram": histogram})
-    MACD_data = MACD_data[prices.expanding().count() >= 34]
     return MACD_data

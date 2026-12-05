@@ -20,3 +20,25 @@ def final_df_creation(ticker_symbols, raw):
     final_data = pd.concat(single_ticker_data, axis=1)
     final_data=final_data.dropna()
     return final_data
+
+def returns_table(ticker_symbols, raw):
+    single_ticker_data = {}
+    for ticker in ticker_symbols:
+        prices = raw[ticker]['Adj Close'].dropna()
+        returns =  np.log(prices.shift(-1)/prices)
+        single_ticker_data[ticker]=returns.dropna()
+    return pd.concat(single_ticker_data, axis=1)
+
+def align_return_data(feature_data, return_data):
+    shared_dates = feature_data.index.intersection(return_data.index)
+    feature_data = feature_data.loc[shared_dates]
+    return_data = return_data.loc[shared_dates]
+    return feature_data, return_data
+
+
+def complete_dataset(ticker_symbols, start_date, end_date):
+    raw = stock_data(ticker_symbols, start_date, end_date)
+    features, returns = align_return_data(final_df_creation(ticker_symbols, raw), returns_table(ticker_symbols, raw))
+    assert features.index.equals(returns.index)
+    return features, returns
+

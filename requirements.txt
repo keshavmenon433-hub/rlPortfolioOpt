@@ -3,3 +3,5 @@ numpy
 yfinance
 gymnasium
 stable-baselines3
+tqdm
+rich

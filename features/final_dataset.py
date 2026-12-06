@@ -17,7 +17,7 @@ def final_df_creation(ticker_symbols, raw):
         df = raw[ticker].dropna(subset="Adj Close")
         single_ticker_data[ticker] = pd.concat([EMA_return(df), MACD_Calc(df), return_ticker_vol(df), load_returns_mom(df)], axis = 1)
     single_ticker_data["^VIX"] = load_vix(raw["^VIX"])
-    final_data = pd.concat(single_ticker_data, axis=1)
+    final_data = pd.concat(single_ticker_data, axis=1, sort=True)
     final_data=final_data.dropna()
     return final_data
 
